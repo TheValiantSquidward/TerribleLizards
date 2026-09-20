@@ -7,6 +7,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.valiantenvoy.terriblelizards.TerribleLizards;
 import net.valiantenvoy.terriblelizards.entity.custom.TyloEntity;
@@ -124,9 +125,38 @@ public class TyloModel extends ModModel<TyloEntity>  {
         return LayerDefinition.create(meshdefinition, 512, 512);
     }
 
+
     @Override
     public void setupAnim(TyloEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.root().getAllParts().forEach(ModelPart::resetPose);
+        float partialTicks = ageInTicks - entity.tickCount;
+
+    //    if (entity.isInWaterOrBubble() && !entity.isLeaping()) {
+    //        if (entity.isRunning()) {
+    //            this.animateWalk(PrognathodonAnimations.SWIM_FAST, limbSwing, limbSwingAmount, 1, 2.5F);
+    //        } else {
+    //            this.animateWalk(TyloAnimations.SWIM, limbSwing, limbSwingAmount, 1.5F, 2.5F);
+    //        }
+    //    }
+
+ //       this.animateIdleSmooth(entity.swimIdleAnimationState, PrognathodonAnimations.SWIM_IDLE, ageInTicks, partialTicks, limbSwingAmount, 2.5F);
+//
+ //       this.animateSmooth(entity.flopAnimationState, PrognathodonAnimations.BEACHED, ageInTicks, partialTicks);
+ //       this.animateSmooth(entity.attack1AnimationState, PrognathodonAnimations.BITE_BLEND1, ageInTicks, partialTicks);
+ //       this.animateSmooth(entity.attack2AnimationState, PrognathodonAnimations.BITE_BLEND2, ageInTicks, partialTicks);
+ //       this.animateSmooth(entity.yawnAnimationState, PrognathodonAnimations.YAWN_BLEND, ageInTicks, partialTicks);
+ //       this.animateSmooth(entity.tongueAnimationState, PrognathodonAnimations.TONGUE_BLEND, ageInTicks, partialTicks);
+ //       this.animateSmooth(entity.nip1AnimationState, PrognathodonAnimations.NIP_BLEND1, ageInTicks, partialTicks);
+ //       this.animateSmooth(entity.nip2AnimationState, PrognathodonAnimations.NIP_BLEND2, ageInTicks, partialTicks);
+//
+ //       this.animateSmooth(entity.leapAnimationState, PrognathodonAnimations.JUMP, ageInTicks, partialTicks);
+ //       this.animate(entity.leapAnimationState, PrognathodonAnimations.JUMP_OVERLAY, ageInTicks);
+
+ //       this.faceTarget(entity, netHeadYaw, headPitch, 2, this.neck, this.head);
+
+        this.swim_control.xRot = entity.getTilt(partialTicks) * Mth.DEG_TO_RAD;
+        this.swim_control.zRot = entity.getRoll(partialTicks) * Mth.DEG_TO_RAD;
+
     }
 
     @Override
